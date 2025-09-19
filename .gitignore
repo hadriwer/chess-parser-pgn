@@ -7,3 +7,6 @@
 *.cmo
 lexer.ml
 parser.ml
+
+# PGN (file to large)
+*.pgn
