@@ -1,0 +1,10 @@
+;bin/dune
+(ocamllex lexer)
+(menhir
+ (modules parser))
+
+(executable
+ (public_name chess-trainer)
+ (name main)
+ (modules main lexer parser)
+ (libraries chess_trainer))

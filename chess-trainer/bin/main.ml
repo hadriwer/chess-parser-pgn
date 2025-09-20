@@ -1,8 +1,6 @@
-open Parser
-open Lexer
 
 let () =
-  let ic = open_in "Abdusattorov.pgn" in
+  let ic = open_in "bd/chess_game.pgn" in
   let lexbuf = Lexing.from_channel ic in
   try
     Parser.main Lexer.token lexbuf;
