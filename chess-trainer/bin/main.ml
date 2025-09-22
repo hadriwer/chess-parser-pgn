@@ -1,10 +1,14 @@
-
-let () =
-  let ic = open_in "bd/chess_game.pgn" in
+(***
+  Function that verifying that the pgn repertoire is correct without 
+  syntax errors.
+  @param path path to the pgn file
+*)
+let verif_parsing_chess_game path =
+  let ic = open_in path in
   let lexbuf = Lexing.from_channel ic in
   try
     Parser.main Lexer.token lexbuf;
-    print_endline "Well structured game."
+    true
   with
   | Parser.Error ->
       (* On récupère la position courante dans le lexbuf *)
@@ -12,4 +16,9 @@ let () =
       Printf.eprintf "Parser error at line %d, column %d\n"
         pos.Lexing.pos_lnum
         (pos.Lexing.pos_cnum - pos.Lexing.pos_bol);
-      exit 1
+      false
+  ;;
+
+let () =
+  let can_parse = verif_parsing_chess_game "./bd/Modern.pgn" in
+  print_endline (string_of_bool can_parse);

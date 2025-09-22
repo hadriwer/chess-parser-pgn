@@ -4,10 +4,9 @@ This project can parse .pgn file (for chess game).
 
 ## Usage
 
-Change the directories of the file to parse in ```main.ml```
+To parse the pgn file you'll need to change the path in the bin/main.ml.
 
 ```
-make
-./chess_parse.o
-make clean
+dune build
+dune exec bin/main.exe
 ```

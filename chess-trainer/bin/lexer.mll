@@ -30,6 +30,7 @@ rule token = parse
     |   "1/2-1/2"                       { DRAW }
     |   "0-1"                           { BLACK_WIN }
     |   "1-0"                           { WHITE_WIN }
+    |   "*"                             { UNKNOWN_RESULT }
     |   move                            { MOVE }
     |   mate                            { MATE }
     (* Low priority for tags *)

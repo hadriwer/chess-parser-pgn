@@ -1,7 +1,7 @@
 %token 
 MATE MOVE
 INT DOT 
-WHITE_WIN BLACK_WIN DRAW
+WHITE_WIN BLACK_WIN DRAW UNKNOWN_RESULT
 CASTLE EOF
 OPEN_B CLOSE_B ID STRING
 %type <string list> 
@@ -56,3 +56,4 @@ end_res:
     | WHITE_WIN                         { ["white_win"] }
     | BLACK_WIN                         { ["black_win"] }
     | DRAW                              { ["draw"] }
+    | UNKNOWN_RESULT                    { ["unknown_result"]}
